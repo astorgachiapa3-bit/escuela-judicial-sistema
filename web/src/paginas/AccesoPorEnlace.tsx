@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { CampoTexto } from '@/componentes/CampoFormulario'
 import { esquemaClaveNueva, type ClaveNuevaFormulario } from '@/esquemas/administracion'
 import { fijarClaveConEnlace, validarEnlace } from '@/lib/api'
+import { PieElevalia } from '@/componentes/CreditoElevalia'
 import { useAccion } from '@/lib/datos'
 import { resolverZod } from '@/lib/formulario'
 import { rutaInicial } from '@/lib/navegacion'
@@ -76,7 +77,8 @@ function PantallaEnlace({ modo }: { modo: keyof typeof TEXTOS }) {
   )
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-paper-2 p-6">
+    <div className="flex min-h-dvh flex-col bg-paper-2">
+<main className="flex flex-1 items-center justify-center p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl">
@@ -128,6 +130,8 @@ function PantallaEnlace({ modo }: { modo: keyof typeof TEXTOS }) {
         </CardContent>
       </Card>
     </main>
+<PieElevalia />
+</div>
   )
 }
 

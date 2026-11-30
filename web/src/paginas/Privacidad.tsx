@@ -1,6 +1,8 @@
 /** Aviso de privacidad (especificación, 12.11): página pública y BORRADOR para que lo revise la Escuela. */
 import { Link } from 'react-router-dom'
 
+import { PieElevalia } from '@/componentes/CreditoElevalia'
+
 const PENDIENTE = 'Sin información todavía'
 
 const SECCIONES: { titulo: string; parrafos: string[] }[] = [
@@ -53,7 +55,8 @@ const SECCIONES: { titulo: string; parrafos: string[] }[] = [
 
 export function Privacidad() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-8 text-ink">
+    <div className="flex min-h-dvh flex-col">
+<main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 text-ink">
       <div role="note" className="rounded-lg border border-alerta bg-alerta-soft px-4 py-3 text-sm font-medium text-alerta">
         BORRADOR para revisión de la Escuela. Todavía no es un aviso vigente: faltan datos que solo la Escuela puede dar.
       </div>
@@ -75,5 +78,7 @@ export function Privacidad() {
         </Link>
       </p>
     </main>
+<PieElevalia />
+</div>
   )
 }

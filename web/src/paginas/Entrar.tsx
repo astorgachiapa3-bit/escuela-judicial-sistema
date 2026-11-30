@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { CampoTexto } from '@/componentes/CampoFormulario'
+import { PieElevalia } from '@/componentes/CreditoElevalia'
 import { toast } from 'sonner'
 import { entrarDemo, pedirRestablecer } from '@/lib/api'
 import { avisar } from '@/lib/avisos'
@@ -73,7 +74,8 @@ export function Entrar() {
 
   if (olvide !== 'no')
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-paper-2 p-6">
+      <div className="flex min-h-dvh flex-col bg-paper-2">
+<main className="flex flex-1 items-center justify-center p-6">
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle className="text-2xl">Restablecer contraseña</CardTitle>
@@ -103,10 +105,13 @@ export function Entrar() {
           </CardContent>
         </Card>
       </main>
+<PieElevalia />
+</div>
     )
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-paper-2 p-6">
+    <div className="flex min-h-dvh flex-col bg-paper-2">
+<main className="flex flex-1 items-center justify-center p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
           {ajustes.datos?.datos_ficticios === false ? null : (
@@ -207,5 +212,7 @@ export function Entrar() {
         </CardContent>
       </Card>
     </main>
+<PieElevalia />
+</div>
   )
 }

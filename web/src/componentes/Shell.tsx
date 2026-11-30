@@ -37,6 +37,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { CreditoElevalia, PieElevalia } from '@/componentes/CreditoElevalia'
 import { BandejaRapida, IconoAvisos, useNoLeidos } from '@/componentes/Avisos'
 import { GuiaPantalla } from '@/componentes/GuiaPantalla'
 import { Migas } from '@/componentes/Migas'
@@ -569,6 +570,13 @@ export function Shell(): ReactNode {
           )}
 
           <div className={cn(!sinRail && (compacto ? 'md:pl-14' : 'md:pl-[84px]'))}>
+            <div
+              data-no-imprimir
+              className="flex justify-end border-b border-line bg-paper px-4 py-0.5 sm:px-6 md:px-8"
+            >
+              <CreditoElevalia />
+            </div>
+
             <header
               data-no-imprimir
               className="sticky top-[var(--franja,0px)] z-30 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper px-4 py-3 sm:px-6 md:px-8"
@@ -601,10 +609,12 @@ export function Shell(): ReactNode {
 
             <main
               id="contenido-principal"
-              className="mx-auto w-full max-w-[96rem] p-4 pb-24 sm:p-6 sm:pb-24 md:p-8 md:pb-8"
+              className="mx-auto w-full max-w-[96rem] p-4 pb-6 sm:p-6 sm:pb-6 md:p-8 md:pb-8"
             >
               {puedeVerRuta ? <Outlet /> : <SinPermiso />}
             </main>
+
+            <PieElevalia className="pb-20 md:pb-3" />
           </div>
 
           {sinRail ? null : <BarraMovil />}

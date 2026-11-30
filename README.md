@@ -1,16 +1,57 @@
 # Sistema de continuidad académica · Escuela Judicial
 
-Prototipo funcional del Equipo 4 (ITESO, Ecosistemas de negocios, innovación abierta y plataformas, otoño 2026) para la Coordinación de Posgrados de la Escuela Judicial del STJ Jalisco. Todos los datos son ficticios.
+Sistema desarrollado por [Elevalia](https://elevalia.com.mx), con el equipo escolar del ITESO (Equipo 4, materia Ecosistemas de negocios, innovación abierta y plataformas, otoño 2026) como contexto y apoyo técnico, para la Coordinación de Posgrados de la Escuela Judicial del Supremo Tribunal de Justicia del Estado de Jalisco. Todos los datos son ficticios.
 
-Qué leer:
+## Propósito
 
-1. `AGENTS.md`: alcance, reglas, vocabulario, comandos, cuentas de prueba y lo que no se construye.
-2. `docs/especificacion.md`: roles, entidades, matriz de permisos, flujo core y criterios de aceptación.
-3. `docs/correspondencia-g2.md`: qué cambió respecto a la arquitectura G2 y por qué.
-4. `docs/verificacion-lectura.md`: resumen que hizo un agente leyendo solo estos archivos.
+Resuelve un solo problema: que un dato académico ya validado se reutilice en los pasos siguientes sin volver a escribirlo. Flujo: lista vigente del grupo, derecho a evaluación, calificaciones del docente, revisión de Coordinación, historial y pendientes, cierre, documentos y lote para carga externa. Además tiene un aula (módulos, archivos, tareas con rúbrica, exámenes, foros y mensajes uno a uno). No firma documentos ni escribe en la plataforma oficial. Alcance y lo que no se construye: `AGENTS.md` y `docs/especificacion.md`.
 
-Aula (desde el 23 nov 2026, especificación sección 12): cada asignación es un curso con módulos, archivos, tareas con rúbrica, exámenes con reloj del servidor, foros, mensajes uno a uno y calificación calculada. Los archivos viven fuera de la carpeta pública (`ARCHIVOS_DIR`; en local `seguridad/archivos`). El respaldo diario es `scripts/respaldo-diario.php` (cron con php CLI; en local `php scripts/respaldo-diario.php` deja el archivo en `seguridad/respaldos`). Aviso de privacidad en `/privacidad` (borrador para revisión de la Escuela). Migración: `sql/06_aula.sql`.
+## Actores y roles
 
-Para correrlo: `scripts/dev.sh` (detalle en `AGENTS.md`, sección 7).
+Coordinación de Posgrados (administradora del sistema), Docente, Dirección, Carga externa, Auxiliar y Alumno, más roles personalizados que Coordinación crea con una parte de los permisos de un rol base. La matriz completa está en `api/permisos.php` (única fuente, validada en el servidor) y `docs/especificacion.md`, sección 4. Resumen y separación entre permisos de la aplicación y de desarrollo: `docs/entrega/matriz-roles-permisos.md`.
 
-Temporal de validación (desde el 22 nov 2026): https://breezy-lawngreen-cassowary-34.hostingersite.com, en el plan de Elevalia, noindex. Accesos y datos de la base en seguridad/ (fuera de git). Guía para el cliente: docs/guia-validacion.md.
+## Accesos
+
+- No hay registro libre: cada cuenta la crea Coordinación y la persona recibe una invitación por correo con un enlace de un solo uso (72 horas) para crear su contraseña.
+- Si el correo no sale, Coordinación entrega una contraseña temporal mostrada una sola vez.
+- "¿Olvidaste tu contraseña?" crea una solicitud que Coordinación autoriza.
+- Este repositorio no contiene contraseñas ni llaves. Los accesos reales viven fuera de git (`seguridad/`) y se entregan por canal seguro.
+- Mientras el sitio sea de demostración, la pantalla de entrada ofrece cuentas ficticias de prueba (se quitan antes de datos reales).
+
+## Administración
+
+Coordinación administra usuarios, roles, invitaciones, restablecimientos, catálogos (periodos, materias, grupos, asignaciones, alumnos), listas por CSV, derecho a evaluación, revisión, cierre, lotes, métricas y bitácora, y ve el último respaldo. Guía de uso por rol: `docs/entrega/manual-operacion.md`.
+
+## Alojamiento
+
+- Hoy: dominio temporal de Hostinger en la cuenta de Elevalia (https://breezy-lawngreen-cassowary-34.hostingersite.com), sin indexar.
+- Interfaz: React 19, Vite, TypeScript y Tailwind 4 en `web/`. API: PHP 8 sin framework, con PDO, en `api/`. `scripts/publicar.sh` arma lo que se sube.
+- Estructura, variables y cabeceras: `docs/entrega/infraestructura.md`. Servicios y titulares: `docs/entrega/inventario-servicios.md`.
+
+## Base de datos
+
+MySQL 8 o superior. Migraciones en `sql/` (01 a 06, en orden; `90_semilla.sql` solo para demostración). Respaldo diario por cron con `scripts/respaldo-diario.php` (14 días, fuera de la carpeta pública). Recuperación: `docs/entrega/manual-recuperacion.md`; respaldo completo y entrega: `docs/entrega/respaldo.md`.
+
+## Autenticación y seguridad
+
+Contraseñas con hash, cookie de sesión `httponly` con `SameSite=Strict` y duración de 8 horas, permisos por rol validados en el servidor en cada petición, bitácora inmutable de cambios sensibles y archivos del aula fuera de la carpeta pública. Reporte de vulnerabilidades: `SECURITY.md`.
+
+## Cómo correrlo en local
+
+`scripts/dev.sh` (requiere `PHP_BIN` y `MYSQL_DIR` en `.env`, copiado de `.env.example`). Verificación: `cd web && npm run lint && npx tsc -b && npm test && npm run build`; `php -l` sobre `api/` y `scripts/`; `node pruebas/aceptacion.mjs` con la API en marcha. Detalle en `AGENTS.md`, sección 7. El flujo de CI está en `.github/workflows/verificar.yml`.
+
+## Riesgos conocidos
+
+Hay pendientes antes de usar datos reales: función de bloqueo y supresión de datos, quitar cuentas de prueba y entrada de demostración, aviso de privacidad en borrador y correo real sin configurar. Lista completa: `docs/entrega/riesgos-conocidos.md`.
+
+## Licencia
+
+`LICENSE` es una PROPUESTA pendiente de aceptación de la organización y sujeta a derechos existentes (incluida la participación del equipo escolar del ITESO) y a los reglamentos aplicables; debe revisarla un abogado. La autoría de Elevalia y las dependencias de terceros están en `NOTICE`. La entrega del repositorio no implica cesión automática de derechos, y los datos capturados son de la organización.
+
+## Documentación de entrega (`docs/entrega/`)
+
+- `manual-operacion.md`, `manual-recuperacion.md`, `respaldo.md`
+- `matriz-roles-permisos.md`, `inventario-servicios.md`, `infraestructura.md`
+- `mantenimiento-soporte.md`, `transferencia-repositorio.md`, `acta-entrega.md`, `riesgos-conocidos.md`
+
+Otros documentos: `docs/especificacion.md`, `docs/correspondencia-g2.md`, `docs/guia-validacion.md`, `docs/verificacion-lectura.md`.

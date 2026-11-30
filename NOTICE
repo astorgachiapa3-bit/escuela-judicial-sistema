@@ -1,0 +1,48 @@
+Sistema de continuidad académica de la Escuela Judicial
+Sistema desarrollado por Elevalia (https://elevalia.com.mx)
+Copyright (c) 2026 Elevalia
+
+Desarrollado con el equipo escolar del ITESO (Equipo 4, materia ESI3534D,
+otoño 2026) como contexto y apoyo técnico de Elevalia, para la Coordinación de
+Posgrados de la Escuela Judicial del STJ Jalisco.
+
+Los términos de uso son los de LICENSE, que es una PROPUESTA pendiente de
+aceptación de la organización y sujeta a derechos existentes. Estos avisos de
+autoría deben conservarse.
+
+Dependencias de terceros (web/package.json; versiones instaladas según
+web/package-lock.json al 30 de noviembre de 2026; cada una conserva su licencia):
+
+En el producto:
+  @fontsource/poppins 5.3.0 (OFL-1.1, tipografía Poppins)
+  @tailwindcss/vite 4.3.3 (MIT)
+  @tanstack/react-query 5.103.2 (MIT)
+  class-variance-authority 0.7.1 (Apache-2.0)
+  clsx 2.1.1 (MIT)
+  cmdk 1.1.1 (MIT)
+  lucide-react 1.43.0 (ISC)
+  radix-ui 1.6.7 (MIT)
+  react 19.2.8 (MIT)
+  react-dom 19.2.8 (MIT)
+  react-hook-form 7.88.0 (MIT)
+  react-router-dom 7.18.3 (MIT)
+  sonner 2.0.8 (MIT)
+  tailwind-merge 3.6.0 (MIT)
+  tailwindcss 4.3.3 (MIT)
+  zod 4.6.5 (MIT)
+
+Solo para desarrollo y pruebas (no se publican):
+  @eslint/js 10.0.1, @types/node 26.5.0, @types/react 19.2.18,
+  @types/react-dom 19.2.7, @vitejs/plugin-react 6.1.1, eslint 10.11.0,
+  eslint-plugin-react-hooks 7.1.1, globals 17.12.0, prettier 3.9.8,
+  typescript-eslint 8.70.1, vite 8.2.2, vitest 5.0.1 (todas MIT);
+  typescript 6.0.3 (Apache-2.0).
+
+Las dependencias indirectas se resuelven en web/package-lock.json y mantienen
+sus propias licencias.
+
+Backend (api/ y scripts/): PHP 8 sin framework, con PDO y la extensión curl que
+ya trae el hosting. No usa paquetes de terceros (no hay Composer).
+
+Servicios externos que usa el sistema, con sus propios términos: Resend (envío
+de correo, https://resend.com), Hostinger (hosting) y GitHub (repositorio).
