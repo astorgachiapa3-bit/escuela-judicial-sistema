@@ -46,3 +46,12 @@ Si nadie con rol Coordinación puede entrar:
 6. Sube el contenido de `publicar/` a `public_html`. Programa el cron del respaldo.
 7. Prueba: entrar con una cuenta, abrir un grupo, y confirmar que `/.env` y `/api/respaldo-diario.php` no se sirven.
 8. Rota las credenciales que hayan pasado por manos distintas (ver `transferencia-repositorio.md`).
+
+## 6. La persona dice que su cuenta no existe
+
+1. Revisar el correo que la persona utiliza para entrar.
+2. Desde el commit `ca75b92`, el sistema elimina automáticamente los espacios y caracteres invisibles al pegar el correo.
+3. Comprobar en Usuarios y roles que el correo coincida con el registrado.
+4. Verificar que la cuenta esté activa.
+5. Pedir a la persona que intente entrar nuevamente.
+6. Si el problema continúa, Coordinación debe restablecer el acceso.
